@@ -3,25 +3,25 @@
 There is a problem in soappy library that raises an exception <br>
 
 ### Fix 
-In SOAPPY Folder : <br>
+In SOAPPY Folder : <br/>
 
 here's what i did to fix this issue <br/>
-Index: Utility.py
---- Utility.py (revision 1498)
-+++ Utility.py (working copy)
-@@ -14,7 +14,7 @@
-ident = "$Id$"
--import sys, types, httplib, urllib, socket, weakref
-+import sys, types, httplib, urllib, socket, weakref, ssl
-from os.path import isfile
-from string import join, strip, split
+Index: Utility.py<br/><br/>
+--- Utility.py (revision 1498)<br/>
++++ Utility.py (working copy)<br/>
+@@ -14,7 +14,7 @@<br/>
+ident = "$Id$"<br/>
+-import sys, types, httplib, urllib, socket, weakref<br/>
++import sys, types, httplib, urllib, socket, weakref, ssl<br/>
+from os.path import isfile<br/>
+from string import join, strip, split<br/>
 from UserDict import UserDict
-@@ -139,9 +139,7 @@
-def connect(self):
-sock = TimeoutSocket(self.timeout)
-sock.connect((self.host, self.port))
-- realsock = getattr(sock.sock, '_sock', sock.sock)
-- ssl = socket.ssl(realsock, self.key_file, self.cert_file)
-- self.sock = httplib.FakeSocket(sock, ssl)
-+ self.sock = ssl.wrap_socket(sock, self.key_file, self.cert_file)
-def urlopen(url, timeout=20, redirects=None):
+@@ -139,9 +139,7 @@<br/>
+def connect(self):<br/>
+sock = TimeoutSocket(self.timeout)<br/>
+sock.connect((self.host, self.port))<br/>
+- realsock = getattr(sock.sock, '_sock', sock.sock)<br/>
+- ssl = socket.ssl(realsock, self.key_file, self.cert_file)<br/>
+- self.sock = httplib.FakeSocket(sock, ssl)<br/>
++ self.sock = ssl.wrap_socket(sock, self.key_file, self.cert_file)<br/>
+def urlopen(url, timeout=20, redirects=None):<br/>
